@@ -1,0 +1,118 @@
+<mujoco model="so101">
+  <compiler angle="radian" meshdir="assets"/>
+
+  <option impratio="10" integrator="implicitfast" cone="elliptic" iterations="10" ls_iterations="20"/>
+
+  <visual>
+    <scale forcewidth="0.02" contactwidth="0.1" contactheight="0.05" camera="0.2" framelength="0.75" framewidth="0.025"/>
+  </visual>
+
+  <default>
+    <mesh maxhullvert="128"/>
+    <default class="so101">
+      <joint armature="0.005" damping="1" frictionloss="0.1"/>
+      <general biastype="affine" gainprm="50" biasprm="0 -50"/>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom group="3"/>
+      </default>
+      <default class="collision_gripper">
+        <geom condim="6" group="3" priority="1" friction="1 0.005 0.0005" solref="0.01" rgba="1 0 0 1" mass="0"/>
+      </default>
+      <default class="collision_gripper_mesh">
+        <geom condim="6" group="4" priority="1" friction="1 0.005 0.0005" solref="0.01" rgba="1 0 0 1" mass="0"/>
+      </default>
+    </default>
+    <default class="sts3215">
+      <joint armature="0.028" damping="0.6" frictionloss="0.052"/>
+      <geom contype="0" conaffinity="0"/>
+      <general forcerange="-2.94 2.94" biastype="affine" gainprm="998.22" biasprm="0 -998.22 -2.731"/>
+    </default>
+    <default class="backlash">
+      <joint range="-0.0087267 0.0087267" armature="0.01" damping="0.01" limited="true"/>
+    </default>
+  </default>
+
+  <asset>
+    <mesh name="hull1" vertex="-0.00922 -0.00055 -0.10408 -0.03518 0.01341 -0.03726 -0.01337 -0.00793 -0.06316 -0.03209 -0.01611 -0.03766 -0.02001 0.00347 -0.08597 -0.01564 0.01018 -0.0433 -0.03168 -0.00659 -0.05391 -0.01573 -0.01128 -0.04303 -0.01344 0.00817 -0.06249 -0.03552 -0.00189 -0.03766 -0.01094 -0.00693 -0.09171 -0.03168 0.00616 -0.05391 -0.01129 0.00612 -0.09402 -0.02404 0.01589 -0.03732 -0.03519 -0.00927 -0.04426 -0.01902 -0.00495 -0.08835 -0.01557 -0.00189 -0.09816 -0.01934 -0.01634 -0.03738 -0.03519 0.00884 -0.04426 -0.01672 0.01488 -0.03714 -0.01768 0.0028 -0.09238 -0.01315 0.00392 -0.10058 -0.01093 0.00654 -0.08745 -0.0102 -0.00563 -0.0979 -0.03557 -0.01128 -0.03833 -0.0252 -0.01632 -0.03732 -0.01632 -0.00557 -0.09368 -0.0294 0.01488 -0.03707 -0.01263 -0.00372 -0.10195 -0.0139 -0.0086 -0.05847 -0.01574 0.00396 -0.09656 -0.01365 0.00048 -0.10309 -0.01532 0.00632 -0.092 -0.01021 0.0052 -0.09789 -0.00955 0.00321 -0.10251 -0.01388 0.00817 -0.05847 -0.01839 0.00524 -0.08912 -0.01426 -0.00556 -0.09698 -0.01629 -0.01464 -0.03838 -0.00954 -0.0039 -0.10072"/>
+    <mesh name="hull2" vertex="0.00778 -0.02339 0.01888 -0.00826 -0.06195 0.02552 -0.00818 -0.02278 0.00694 0.00474 -0.05216 0.0142 -0.00818 -0.02317 0.03046 0.00591 -0.04117 0.02396 -0.006 -0.06166 0.01155 0.00454 -0.02298 0.00649 0.00454 -0.02312 0.03089 0.00373 -0.05932 0.02435 -0.00849 -0.02378 0.01888 0.00591 -0.04117 0.01381 0.00278 -0.06186 0.01498 0.00713 -0.02964 0.01225 0.00713 -0.02964 0.02552 0.00474 -0.05216 0.02357 -0.0085 -0.0601 0.01849 0.0077 -0.023 0.01185 -0.00819 -0.02279 0.01303 -0.00093 -0.06193 0.02616 0.00769 -0.02417 0.0267 -0.00093 -0.06166 0.01156 0.00298 -0.02287 0.01888 0.00415 -0.05776 0.01498 0.00212 -0.05893 0.01161 0.00123 -0.05836 0.0265 0.00748 -0.02637 0.01185 0.00181 -0.06208 0.02435 0.00744 -0.023 0.00859 0.00714 -0.02316 0.02943 -0.00522 -0.02267 0.00678 -0.00849 -0.06166 0.01303 0.00173 -0.06166 0.01235 -0.00843 -0.023 0.00951 0.00747 -0.02281 0.0144 0.00357 -0.05992 0.01359 0.00326 -0.06087 0.02279 0.00415 -0.05776 0.02279 0.00748 -0.02637 0.0263 -0.00842 -0.02339 0.02826"/>
+    <mesh name="hull3" vertex="0.00249 -0.0622 0.02101 -0.01197 -0.08185 0.0186 -0.00868 -0.0685 0.01246 -0.00556 -0.07205 0.02484 -0.00677 -0.0618 0.02583 -0.00094 -0.0622 0.01171 -0.00443 -0.07623 0.01619 -0.00102 -0.06937 0.01518 -0.00723 -0.07861 0.02273 -0.00125 -0.06631 0.02532 -0.00692 -0.0619 0.01894 -0.0109 -0.07674 0.01426 -0.00708 -0.06247 0.01185 -0.00828 -0.06717 0.02553 -0.00688 -0.08078 0.01771 -0.01032 -0.07466 0.02417 -0.00516 -0.07221 0.01302 -0.0017 -0.07079 0.02201 -0.00386 -0.07517 0.02153 0.00086 -0.06203 0.02564 0.00249 -0.0622 0.01498 -0.0117 -0.07938 0.02232 -0.00416 -0.06803 0.01232 -0.00969 -0.07257 0.01307 0.00039 -0.06575 0.01364 -0.00932 -0.07104 0.02496 -0.00757 -0.07842 0.01485 -0.00898 -0.08145 0.02078 -0.00275 -0.06188 0.02596 -0.00416 -0.06843 0.02542 0.00117 -0.06491 0.02293 -0.00677 -0.0753 0.0241 -0.01119 -0.08003 0.01566 -0.00288 -0.07311 0.01558 -0.00677 -0.07529 0.0137 6e-05 -0.06193 0.01889 -0.00564 -0.07884 0.02 -0.00166 -0.07071 0.01892 -0.00416 -0.06187 0.0118 -0.00788 -0.0657 0.01206"/>
+  </asset>
+
+  <worldbody>
+    <body name="base" childclass="so101" gravcomp="1">
+      <inertial pos="0.0137179 -5.19711e-05 0.0334843" quat="0.420519 0.558763 0.57198 0.428704" mass="0.147" diaginertia="0.000136127 0.000131807 0.000113233"/>
+      <site name="baseframe" group="3"/>
+      <body name="shoulder" pos="0.0388353 0 0.0624" quat="0 0 -1 0" gravcomp="1">
+        <inertial pos="-0.0307604 -1.7e-05 -0.0252713" quat="0.999865 0.00149568 0.0097084 0.0132043" mass="0.100006" diaginertia="8.37836e-05 8.10388e-05 2.39552e-05"/>
+        <joint name="shoulder_pan" class="sts3215" range="-1.91986 1.91986"/>
+        <geom class="collision" size="0.023 0.015 0.01" pos="-0.030399 0.000422 -0.0387" quat="0.5 0.5 0.5 -0.5" type="box"/>
+        <geom class="collision" size="0.038 0.025 0.02" pos="-0.025 0 0" quat="0.5 0.5 -0.5 0.5" type="box"/>
+        <body name="upper_arm" pos="-0.0303992 -0.0182778 -0.0542" quat="0.5 -0.5 -0.5 -0.5" gravcomp="1">
+          <inertial pos="-0.089847 -0.008382 0.018409" quat="0.453195 0.454063 0.541891 0.542951" mass="0.103" diaginertia="0.000150873 0.000142487 3.72451e-05"/>
+          <joint name="shoulder_lift" class="sts3215" range="-1.74533 1.74533"/>
+          <geom class="collision" size="0.01 0.07 0.03" pos="-0.06 0 0.02" quat="0 -0.707107 0.707107 0" type="box"/>
+          <geom class="collision" size="0.01 0.02 0.015" pos="-0.12 -0.014 0.0182" quat="0 1 0 0" type="box"/>
+          <body name="lower_arm" pos="-0.11257 -0.028 0" quat="0.707107 0 0 0.707107" gravcomp="1">
+            <inertial pos="-0.09807 0.0032438 0.018283" quat="0.510729 0.517006 0.487966 0.483477" mass="0.104" diaginertia="0.000160262 0.000145304 2.83125e-05"/>
+            <joint name="elbow_flex" class="sts3215" range="-1.69 1.69"/>
+            <geom class="collision" size="0.07 0.01 0.03" pos="-0.05 0 0.0182" quat="0 1 0 0" type="box"/>
+            <geom class="collision" size="0.023 0.013 0.018" pos="-0.125 0.005 0.018" quat="0 -1 0 0" type="box"/>
+            <body name="wrist" pos="-0.1349 0.0052 0" quat="0.707107 0 0 -0.707107" gravcomp="1">
+              <inertial pos="-0.000103312 -0.0386143 0.0281156" quat="0.967143 0.254226 0.00162226 -0.000146307" mass="0.079" diaginertia="3.68265e-05 2.74474e-05 1.89434e-05"/>
+              <joint name="wrist_flex" class="sts3215" range="-1.65806 1.65806"/>
+              <geom class="collision" size="0.029 0.015 0.018" pos="0 -0.0424 0.0256" quat="0.5 0.5 0.5 -0.5" type="box"/>
+              <geom class="collision" size="0.027 0.01 0.03" pos="0 -0.02 0.0191" quat="0.5 -0.5 -0.5 -0.5" type="box"/>
+              <body name="gripper" pos="0 -0.0611 0.0181" quat="0.0172091 -0.0172091 0.706897 0.706897" gravcomp="1">
+                <inertial pos="0.000214 0.000245 -0.025187" quat="0.600717 0.355993 0.35863 0.61951" mass="0.087" diaginertia="4.33735e-05 3.77229e-05 2.42839e-05"/>
+                <joint name="wrist_roll" class="sts3215" range="-2.74385 2.84121"/>
+                <geom class="collision" size="0.01 0.01 0.018" pos="0 -0.000218 0.00095" quat="0 1 0 0" type="box"/>
+                <geom name="fixed_jaw_box1" class="collision_gripper" size="0.0325 0.015 0.015" pos="-0.0025 0 -0.022" type="box"/>
+                <geom name="fixed_jaw_box2" class="collision_gripper" size="0.01 0.015 0.005" pos="-0.024 0 -0.04" type="box"/>
+                <geom name="fixed_jaw_sph_tip1" class="collision_gripper" size="0.00075" pos="-0.0081 0 -0.101"/>
+                <geom name="fixed_jaw_sph_tip2" class="collision_gripper" size="0.00075" pos="-0.0081 0.0035 -0.0975"/>
+                <geom name="fixed_jaw_sph_tip3" class="collision_gripper" size="0.00075" pos="-0.0081 -0.0035 -0.0975"/>
+                <geom class="collision_gripper_mesh" type="mesh" mesh="hull1"/>
+                <geom name="fixed_jaw_box3" class="collision_gripper" size="0.0011 0.002" pos="-0.009 0 -0.103" quat="0.707388 0.706825 0 0" type="capsule"/>
+                <geom name="fixed_jaw_box4" class="collision_gripper" size="0.001 0.004 0.004" pos="-0.009 0 -0.0982" type="box"/>
+                <geom name="fixed_jaw_box5" class="collision_gripper" size="0.001 0.005 0.006" pos="-0.0108 0 -0.0905" type="box"/>
+                <geom name="fixed_jaw_box6" class="collision_gripper" size="0.001 0.009 0.008" pos="-0.0125 0 -0.0727" type="box"/>
+                <geom name="fixed_jaw_box7" class="collision_gripper" size="0.001 0.01 0.008" pos="-0.0143 0 -0.053" type="box"/>
+                <site name="gripperframe" pos="0.012 -0.000218 -0.098127" quat="0.707107 0 0.707107 0" group="3"/>
+                <site name="tcp" size="0.004" pos="0.012 -0.000218 -0.098127" quat="0 0.712867 0.7013 0"/>
+                <body name="camera_mount" gravcomp="1">
+                  <inertial pos="-0.000940023 0.0511714 -0.0364813" quat="0.602319 0.367127 -0.363994 0.608225" mass="0.013444" diaginertia="5.42903e-06 4.24361e-06 1.37306e-06"/>
+                  <geom name="camera_box1" class="collision_gripper" size="0.015 0.015 0.003" pos="-0.0025 0.03 -0.03" type="box"/>
+                  <geom name="camera_box2" class="collision_gripper" size="0.021 0.021 0.003" pos="-0.001 0.06 -0.04" quat="0.962425 -0.271547 0 0" type="box"/>
+                </body>
+                <body name="moving_jaw_so101_v1" pos="0.0202 0.0188 -0.0234" quat="0.707107 0.707107 0 0" gravcomp="1">
+                  <inertial pos="-0.001575 -0.0300244 0.0192755" quat="0.695265 0.717965 -0.0245618 -0.0230097" mass="0.012" diaginertia="6.63582e-06 5.29092e-06 1.86523e-06"/>
+                  <joint name="gripper" class="sts3215" range="-0.174533 1.74533"/>
+                  <geom class="collision_gripper_mesh" quat="1 0 0 0" type="mesh" mesh="hull2"/>
+                  <geom class="collision_gripper_mesh" quat="1 0 0 0" type="mesh" mesh="hull3"/>
+                  <geom name="moving_jaw_box1" class="collision_gripper" size="0.01 0.01 0.015" pos="0 -0.013 0.019" type="box"/>
+                  <geom name="moving_jaw_sph_tip1" class="collision_gripper" size="0.00075" pos="-0.012 -0.078 0.0192"/>
+                  <geom name="moving_jaw_sph_tip2" class="collision_gripper" size="0.00075" pos="-0.012 -0.0745 0.0225"/>
+                  <geom name="moving_jaw_sph_tip3" class="collision_gripper" size="0.00075" pos="-0.012 -0.0745 0.0155"/>
+                  <geom name="moving_jaw_box2" class="collision_gripper" size="0.001 0.004 0.004" pos="-0.0113 -0.076 0.01875" type="box"/>
+                  <geom name="moving_jaw_box3" class="collision_gripper" size="0.001 0.005 0.006" pos="-0.0093 -0.067 0.01875" type="box"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <general name="shoulder_pan" class="sts3215" joint="shoulder_pan" ctrlrange="-1.91986 1.91986"/>
+    <general name="shoulder_lift" class="sts3215" joint="shoulder_lift" ctrlrange="-1.74533 1.74533"/>
+    <general name="elbow_flex" class="sts3215" joint="elbow_flex" ctrlrange="-1.69 1.69"/>
+    <general name="wrist_flex" class="sts3215" joint="wrist_flex" ctrlrange="-1.65806 1.65806"/>
+    <general name="wrist_roll" class="sts3215" joint="wrist_roll" ctrlrange="-2.74385 2.84121"/>
+    <general name="gripper" class="sts3215" joint="gripper" ctrlrange="-0.17453 1.74533"/>
+  </actuator>
+</mujoco>

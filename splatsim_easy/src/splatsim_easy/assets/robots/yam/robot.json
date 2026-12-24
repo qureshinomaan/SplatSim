@@ -1,0 +1,308 @@
+{
+ "name": "yam",
+ "title": "Bimanual I2RT YAM station (two arms, overhead and wrist D405 cameras)",
+ "source": "MuJoCo Menagerie i2rt_yam (MIT); station layout from github.com/i2rt-robotics/i2rt yam_station_linear_4310_d405 (MIT)",
+ "arms": {
+  "left": {
+   "joints": [
+    "left_joint1",
+    "left_joint2",
+    "left_joint3",
+    "left_joint4",
+    "left_joint5",
+    "left_joint6"
+   ],
+   "actuators": [
+    "left_joint1",
+    "left_joint2",
+    "left_joint3",
+    "left_joint4",
+    "left_joint5",
+    "left_joint6"
+   ],
+   "gripper": {
+    "actuator": "left_gripper",
+    "open": 0.0475,
+    "closed": -0.005,
+    "pose": {
+     "left_left_finger": [
+      -0.00058,
+      0.00025,
+      0.0055,
+      0.01075,
+      0.016,
+      0.02125,
+      0.0265,
+      0.03175,
+      0.037,
+      0.04225,
+      0.0475
+     ],
+     "left_right_finger": [
+      0.0005,
+      0.00024,
+      0.00549,
+      0.01074,
+      0.01599,
+      0.02125,
+      0.0265,
+      0.03175,
+      0.037,
+      0.04226,
+      0.0475
+     ]
+    }
+   },
+   "tcp": "left_tcp"
+  },
+  "right": {
+   "joints": [
+    "right_joint1",
+    "right_joint2",
+    "right_joint3",
+    "right_joint4",
+    "right_joint5",
+    "right_joint6"
+   ],
+   "actuators": [
+    "right_joint1",
+    "right_joint2",
+    "right_joint3",
+    "right_joint4",
+    "right_joint5",
+    "right_joint6"
+   ],
+   "gripper": {
+    "actuator": "right_gripper",
+    "open": 0.0475,
+    "closed": -0.005,
+    "pose": {
+     "right_left_finger": [
+      -0.00058,
+      0.00025,
+      0.0055,
+      0.01075,
+      0.016,
+      0.02125,
+      0.0265,
+      0.03175,
+      0.037,
+      0.04225,
+      0.0475
+     ],
+     "right_right_finger": [
+      0.0005,
+      0.00024,
+      0.00549,
+      0.01074,
+      0.01599,
+      0.02125,
+      0.0265,
+      0.03175,
+      0.037,
+      0.04226,
+      0.0475
+     ]
+    }
+   },
+   "tcp": "right_tcp"
+  }
+ },
+ "home": [
+  0,
+  1.05,
+  1.15,
+  -0.95,
+  0,
+  0,
+  0,
+  1.05,
+  1.15,
+  -0.95,
+  0,
+  0
+ ],
+ "cameras": {
+  "top": {
+   "body": "world",
+   "pos": [
+    -0.166,
+    0.0,
+    0.954
+   ],
+   "quat": [
+    0.183004,
+    -0.683015,
+    0.683015,
+    -0.183004
+   ],
+   "fx": 634.09,
+   "fy": 634.09,
+   "w": 1280,
+   "h": 720
+  },
+  "left_wrist": {
+   "body": "left_wrist_camera",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fx": 634.09,
+   "fy": 634.09,
+   "w": 1280,
+   "h": 720
+  },
+  "right_wrist": {
+   "body": "right_wrist_camera",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fx": 634.09,
+   "fy": 634.09,
+   "w": 1280,
+   "h": 720
+  },
+  "view": {
+   "body": "world",
+   "pos": [
+    -0.66,
+    0.66,
+    0.8
+   ],
+   "quat": [
+    0.2185438,
+    -0.3766791,
+    0.7786342,
+    -0.4517525
+   ],
+   "fx": 634.09,
+   "fy": 634.09,
+   "w": 1280,
+   "h": 720
+  }
+ },
+ "default_camera": "view",
+ "policy_cameras": [
+  "top",
+  "left_wrist",
+  "right_wrist"
+ ],
+ "camera_note": "top, left_wrist and right_wrist are at I2RT's published station positions. view is ours, for watching.",
+ "workspace": {
+  "x": [
+   0.26,
+   0.48
+  ],
+  "y": [
+   -0.28,
+   0.28
+  ]
+ },
+ "object_scale": 0.85,
+ "table": "clean",
+ "turned": 0.66,
+ "links": [
+  {
+   "body": "left_arm",
+   "splats": 18649
+  },
+  {
+   "body": "left_link_1",
+   "splats": 5039
+  },
+  {
+   "body": "left_link_2",
+   "splats": 25482
+  },
+  {
+   "body": "left_link_3",
+   "splats": 27300
+  },
+  {
+   "body": "left_link_4",
+   "splats": 10025
+  },
+  {
+   "body": "left_link_5",
+   "splats": 5654
+  },
+  {
+   "body": "left_link_6",
+   "splats": 7900
+  },
+  {
+   "body": "left_left_finger",
+   "splats": 4291
+  },
+  {
+   "body": "left_right_finger",
+   "splats": 4330
+  },
+  {
+   "body": "left_wrist_camera",
+   "splats": 5495
+  },
+  {
+   "body": "right_arm",
+   "splats": 18676
+  },
+  {
+   "body": "right_link_1",
+   "splats": 5034
+  },
+  {
+   "body": "right_link_2",
+   "splats": 25483
+  },
+  {
+   "body": "right_link_3",
+   "splats": 27219
+  },
+  {
+   "body": "right_link_4",
+   "splats": 10014
+  },
+  {
+   "body": "right_link_5",
+   "splats": 5662
+  },
+  {
+   "body": "right_link_6",
+   "splats": 7902
+  },
+  {
+   "body": "right_left_finger",
+   "splats": 4264
+  },
+  {
+   "body": "right_right_finger",
+   "splats": 4362
+  },
+  {
+   "body": "right_wrist_camera",
+   "splats": 5507
+  }
+ ],
+ "tilts": [
+  0,
+  20,
+  40,
+  55
+ ],
+ "max_z": 0.2
+}

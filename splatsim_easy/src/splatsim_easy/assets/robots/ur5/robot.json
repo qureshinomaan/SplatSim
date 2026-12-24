@@ -1,0 +1,386 @@
+{
+ "name": "ur5",
+ "title": "UR5 with a Robotiq 2F-85 (a real scan, from the SplatSim paper)",
+ "source": "Real Gaussian splat scan and UR5 kinematics from SplatSim; gripper model from MuJoCo Menagerie robotiq_2f85 (BSD-2-Clause)",
+ "arms": {
+  "arm": {
+   "joints": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow",
+    "wrist_1",
+    "wrist_2",
+    "wrist_3"
+   ],
+   "actuators": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow",
+    "wrist_1",
+    "wrist_2",
+    "wrist_3"
+   ],
+   "gripper": {
+    "actuator": "fingers_actuator",
+    "open": 0,
+    "closed": 255,
+    "pose": {
+     "right_driver_joint": [
+      0.7816,
+      0.72221,
+      0.6425,
+      0.56279,
+      0.48306,
+      0.40334,
+      0.3236,
+      0.24386,
+      0.1641,
+      0.08434,
+      0.00456
+     ],
+     "right_coupler_joint": [
+      0.00053,
+      3e-05,
+      4e-05,
+      6e-05,
+      7e-05,
+      9e-05,
+      0.00011,
+      0.00013,
+      0.00014,
+      0.00016,
+      0.00018
+     ],
+     "right_spring_link_joint": [
+      0.78012,
+      0.72203,
+      0.642,
+      0.56206,
+      0.48221,
+      0.40243,
+      0.32273,
+      0.24311,
+      0.16356,
+      0.08408,
+      0.0047
+     ],
+     "right_follower_joint": [
+      -0.75784,
+      -0.69345,
+      -0.61683,
+      -0.54016,
+      -0.46348,
+      -0.38682,
+      -0.31023,
+      -0.23374,
+      -0.15738,
+      -0.08121,
+      -0.00528
+     ],
+     "left_driver_joint": [
+      0.78165,
+      0.72223,
+      0.64251,
+      0.5628,
+      0.48307,
+      0.40334,
+      0.32361,
+      0.24386,
+      0.1641,
+      0.08434,
+      0.00456
+     ],
+     "left_coupler_joint": [
+      0.00047,
+      7e-05,
+      9e-05,
+      0.0001,
+      0.00012,
+      0.00013,
+      0.00015,
+      0.00017,
+      0.00019,
+      0.0002,
+      0.00022
+     ],
+     "left_spring_link_joint": [
+      0.78089,
+      0.7225,
+      0.64247,
+      0.56253,
+      0.48267,
+      0.40288,
+      0.32316,
+      0.24352,
+      0.16395,
+      0.08445,
+      0.00504
+     ],
+     "left_follower_joint": [
+      -0.75609,
+      -0.69332,
+      -0.61667,
+      -0.53997,
+      -0.46327,
+      -0.38659,
+      -0.30998,
+      -0.23347,
+      -0.15709,
+      -0.08091,
+      -0.00496
+     ]
+    }
+   },
+   "tcp": "tcp"
+  }
+ },
+ "home": [
+  0.0,
+  -1.5708,
+  1.5708,
+  -1.5708,
+  -1.5708,
+  0.0
+ ],
+ "cameras": {
+  "front": {
+   "body": "world",
+   "pos": [
+    1.18,
+    0.62,
+    0.58
+   ],
+   "quat": [
+    -0.2557211,
+    0.374107,
+    0.7359314,
+    -0.5030464
+   ],
+   "fx": 634.09,
+   "fy": 634.09,
+   "w": 1280,
+   "h": 720
+  },
+  "top": {
+   "body": "world",
+   "pos": [
+    0.5,
+    0.0,
+    1.15
+   ],
+   "quat": [
+    -0.0122919,
+    -0.7069999,
+    0.7069999,
+    0.0122919
+   ],
+   "fx": 634.09,
+   "fy": 634.09,
+   "w": 1280,
+   "h": 720
+  },
+  "wrist": {
+   "body": "base",
+   "pos": [
+    0.085,
+    0.0,
+    0.02
+   ],
+   "quat": [
+    0.6921267,
+    -0.144778,
+    -0.144778,
+    0.6921267
+   ],
+   "fx": 634.09,
+   "fy": 634.09,
+   "w": 1280,
+   "h": 720
+  }
+ },
+ "camera_note": "These three cameras are ours.",
+ "workspace": {
+  "x": [
+   0.36,
+   0.6
+  ],
+  "y": [
+   -0.24,
+   0.24
+  ]
+ },
+ "object_scale": 0.9,
+ "table": "ur5",
+ "links": [
+  {
+   "body": "base_link",
+   "splats": 5950
+  },
+  {
+   "body": "shoulder_link",
+   "splats": 7661
+  },
+  {
+   "body": "upper_arm_link",
+   "splats": 26685
+  },
+  {
+   "body": "forearm_link",
+   "splats": 17508
+  },
+  {
+   "body": "wrist_1_link",
+   "splats": 2902
+  },
+  {
+   "body": "wrist_2_link",
+   "splats": 7632
+  },
+  {
+   "body": "wrist_3_link",
+   "splats": 2877
+  },
+  {
+   "body": "base_mount",
+   "splats": 1252
+  },
+  {
+   "body": "base",
+   "splats": 5495
+  },
+  {
+   "body": "right_driver",
+   "splats": 649
+  },
+  {
+   "body": "right_coupler",
+   "splats": 1597
+  },
+  {
+   "body": "right_spring_link",
+   "splats": 734
+  },
+  {
+   "body": "right_follower",
+   "splats": 611
+  },
+  {
+   "body": "right_pad",
+   "splats": 70
+  },
+  {
+   "body": "right_silicone_pad",
+   "splats": 422
+  },
+  {
+   "body": "left_driver",
+   "splats": 865
+  },
+  {
+   "body": "left_coupler",
+   "splats": 1852
+  },
+  {
+   "body": "left_spring_link",
+   "splats": 771
+  },
+  {
+   "body": "left_follower",
+   "splats": 1348
+  },
+  {
+   "body": "left_pad",
+   "splats": 1023
+  },
+  {
+   "body": "left_silicone_pad",
+   "splats": 546
+  }
+ ],
+ "surface_links": [
+  {
+   "body": "base_link",
+   "splats": 8898
+  },
+  {
+   "body": "shoulder_link",
+   "splats": 13632
+  },
+  {
+   "body": "upper_arm_link",
+   "splats": 42955
+  },
+  {
+   "body": "forearm_link",
+   "splats": 25556
+  },
+  {
+   "body": "wrist_1_link",
+   "splats": 6543
+  },
+  {
+   "body": "wrist_2_link",
+   "splats": 6300
+  },
+  {
+   "body": "wrist_3_link",
+   "splats": 2343
+  },
+  {
+   "body": "base_mount",
+   "splats": 1191
+  },
+  {
+   "body": "base",
+   "splats": 4302
+  },
+  {
+   "body": "right_driver",
+   "splats": 315
+  },
+  {
+   "body": "right_coupler",
+   "splats": 816
+  },
+  {
+   "body": "right_spring_link",
+   "splats": 1140
+  },
+  {
+   "body": "right_follower",
+   "splats": 563
+  },
+  {
+   "body": "right_pad",
+   "splats": 166
+  },
+  {
+   "body": "right_silicone_pad",
+   "splats": 192
+  },
+  {
+   "body": "left_driver",
+   "splats": 322
+  },
+  {
+   "body": "left_coupler",
+   "splats": 812
+  },
+  {
+   "body": "left_spring_link",
+   "splats": 1127
+  },
+  {
+   "body": "left_follower",
+   "splats": 597
+  },
+  {
+   "body": "left_pad",
+   "splats": 162
+  },
+  {
+   "body": "left_silicone_pad",
+   "splats": 193
+  }
+ ]
+}
