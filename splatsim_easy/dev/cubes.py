@@ -2,9 +2,12 @@
 
 python dev/export_web.py                         first: the robots, the wood and the motions (writes web/robots)
 python dev/cubes.py build                        cut the places out of the scans and write what the page and the film need
-python dev/cubes.py still out.png [wide|tall] [t]  one picture, t from 0 to 1 through the loop
-python dev/cubes.py film out.mp4 [wide|tall]     wide: all five at once. tall: one after the other, for phones
-python dev/cubes.py film media/lineup.webp fixed  the README's version: the camera stands still
+python dev/cubes.py still out.png [view] [t]     one picture, t from 0 to 1 through the loop
+python dev/cubes.py film out.mp4 [view]          the whole loop
+python dev/cubes.py outline [view]               the edge of the cubes as a CSS clip-path, to let them float on a page
+
+Views: wide (all five, slow camera), tall (one after the other, for phones), and with a camera that stands still readme,
+row and cluster (two, one and two, for phones).
 
 Every cube has a floor and two walls as pictures, taken straight on from the scan, and everything that stands in the
 room as Gaussian splats. The cube's own frame: the corner of the room is at (0, 0.5, 0), x comes out of the left wall,
@@ -350,18 +353,26 @@ def _enter(d, R, b):
     return (t0, f) if t0 < t1 and f >= 0 else (1e9, -1)
 
 
+# size of the picture, field of view, the middle of the picture (x, y, z), distance of the camera
+VIEWS = dict(wide=((1600, 640), 33.0, (0.05, 0.355, 0.11), 12.4), tall=((780, 920), 8.5, (0.0, 0.354, 0.10), 12.4), readme=((1200, 366), 33.0, (0.05, 0.355, 0.36), 12.4),
+             row=((1800, 484), 32.0, (0.05, 0.355, 0.39), 12.4), cluster=((900, 1244), 10.2, (0.0, 0.354, 0.323), 18.0))
+
+
 class Cubes:
-    """tall=False: the five of them in a zigzag row. tall=True: a straight row that goes round for ever, seen one at a time."""
     PITCH, BACK = 1.33, 0.62
 
-    def __init__(self, size=(1600, 640), tall=False, fixed=False):
+    def __init__(self, view="wide"):
         import lineup
-        self.size, self.tall, self.fixed = size, tall, fixed
+        self.size, self.fov, self.mid, self.far = VIEWS[view]
+        self.view, self.tall = view, view == "tall"
         who = {name: (sim, q) for name, _, sim, q in lineup.load()}
         self.sims, self.Q = [who[n][0] for n in ORDER], [who[n][1] for n in ORDER]
         self.loop = max(len(q) for q in self.Q)
-        self.pitch = 1.52 if tall else self.PITCH
-        self.at = [np.array([0.0 if tall or i % 2 == 0 else -self.BACK, (i - 2) * self.pitch, 0.0]) for i in range(5)]
+        self.pitch = 1.52 if self.tall else self.PITCH
+        if view == "cluster":
+            self.at = [np.array([0.0, y * 0.765, z * 1.49]) for y, z in ((-1, -1), (-1, 1), (0, 0), (1, 1), (1, -1))]
+        else:                                                                 # a zigzag row, or a straight one that goes round for ever
+            self.at = [np.array([0.0 if self.tall or i % 2 == 0 else -self.BACK, (i - 2) * self.pitch, 0.0]) for i in range(5)]
         self.turn, tex, B = rot(45), [], []
         self.props, self.shift, self.fit, self.seat = [], [np.zeros(3)] * 5, [], []
         for i, n in enumerate(ORDER):
@@ -459,13 +470,33 @@ class Cubes:
         """The picture at t = 0..1 through the loop."""
         return self.one_by_one(t) if self.tall else self.together(t)
 
-    def look(self, c, r, a, e):
-        return dict(eye=(c[0] + r * np.cos(a) * np.cos(e), c[1] + r * np.sin(a) * np.cos(e), c[2] + r * np.sin(e)), at=c)
+    def look(self, a=0.0, y=0.0, e=0.42):
+        """The camera: a turns it to the side, y carries it along the row."""
+        c, r = np.array(self.mid) + [0, y, 0], self.far
+        return dict(eye=(c[0] + r * np.cos(a) * np.cos(e), c[1] + r * np.sin(a) * np.cos(e), c[2] + r * np.sin(e)), at=c, fov=self.fov)
 
     def together(self, t):
         v = 1 - abs(2 * t - 1)                                                # there and back again
         f = [v * (self.loop + 10) - 5 + (len(q) - self.loop) / 2 for q in self.Q]
-        return self.draw(**self.look(np.array([0.05, 0.355, 0.36 if self.fixed else 0.11]), 12.4, 0 if self.fixed else 0.05 * np.sin(2 * np.pi * t), 0.42), fov=33.0, frames=f)
+        return self.draw(**self.look(0.05 * np.sin(2 * np.pi * t) if self.view == "wide" else 0), frames=f)
+
+    def outline(self, inset=1.4):
+        """The edge of the cubes in the picture, a little inside, as percentages: polygon(...) for clip-path."""
+        from shapely.geometry import MultiPoint, Polygon
+        from shapely.ops import unary_union
+        V, K = self.camera(**self.look())
+        shapes = []
+        for i in range(5):
+            b = self.hull[i]
+            P = np.array([[x, y, z] for x in (b[0], b[3]) for y in (b[1], b[4]) for z in (b[2], b[5])]) @ self.turn.T + self.at[i]
+            q = P @ V[:3, :3].T + V[:3, 3]
+            shapes.append(MultiPoint(np.stack([K[0] * q[:, 0] / q[:, 2] + K[2], K[1] * q[:, 1] / q[:, 2] + K[3]], 1)).convex_hull)
+        # the ledge of the base sticks out no further than the walls, so the hull of a cube is its edge
+        u = unary_union(shapes).buffer(-inset, join_style=2)
+        rings = [np.array(g.exterior.coords)[:-1] for g in (u.geoms if u.geom_type == "MultiPolygon" else [u])]
+        path = [p for r in rings for p in [*r, r[0]]] + [r[0] for r in rings[::-1][1:]]      # one line that visits every piece and goes back the same way
+        W, H = self.size
+        return "polygon(" + ",".join(f"{100 * x / W:.2f}% {100 * y / H:.2f}%" for x, y in path) + ")"
 
     HOLD = 0.56                                                               # part of its turn that the camera rests on a cube
 
@@ -483,7 +514,7 @@ class Cubes:
                 seen.append(k)
             g = (s - k + 2.5) % 5 - 2.5                                       # a robot works from just before its turn to just after
             frames.append((g + 0.30) / 1.12 * (len(q) + 8) - 4)
-        return self.draw(**self.look(np.array([0.0, 0.354 + (y - 2) * self.pitch, 0.10]), 12.4, a, 0.42), fov=8.5, frames=frames, seen=seen)
+        return self.draw(**self.look(a, (y - 2) * self.pitch), frames=frames, seen=seen)
 
 
 def film(S, out):
@@ -495,7 +526,7 @@ def film(S, out):
         "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "veryfast", "-crf", "10", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "iec61966-2-1"]
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-", *how, out], stdin=subprocess.PIPE)
     for i in range(n):
-        ff.stdin.write(S.at_time((i / n + (0.275 if webp else 0)) % 1).tobytes())
+        ff.stdin.write(S.at_time((i / n + (0 if S.view in ("wide", "tall") else 0.275)) % 1).tobytes())
         if i % fps == 0:
             print(i, "of", n, flush=True)
     ff.stdin.close()
@@ -503,11 +534,14 @@ def film(S, out):
 
 
 if __name__ == "__main__":
-    what, tall, fixed = sys.argv[1], "tall" in sys.argv, "fixed" in sys.argv
+    what = sys.argv[1]
     if what == "build":
         build()
     else:
-        S = Cubes((780, 920) if tall else (1200, 366) if fixed else (1600, 640), tall, fixed)
-        if what == "film":
+        S = Cubes(next((a for a in sys.argv[2:] if a in VIEWS), "wide"))
+        if what == "outline":
+            print(S.outline())
+        elif what == "film":
             sys.exit(film(S, sys.argv[2]))
-        Image.fromarray(S.at_time(float(sys.argv[-1]) if sys.argv[-1][0].isdigit() else 0.275)).save(sys.argv[2])
+        else:
+            Image.fromarray(S.at_time(float(sys.argv[-1]) if sys.argv[-1][0].isdigit() else 0.275)).save(sys.argv[2])
