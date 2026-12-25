@@ -1,5 +1,6 @@
 <p align="center">
-  <a href="https://qureshinomaan.github.io/papers/splatsim/"><img src="media/lineup.webp" width="100%" alt="ALOHA 2, a Franka Panda, two YAM arms, a UR5 and an SO-101 made of Gaussian splats, all doing pick-and-place tasks on one long table"></a>
+  <a href="https://qureshinomaan.github.io/papers/splatsim/"><img src="media/lineup.webp" width="100%" alt="Five cube-shaped rooms, each with a robot made of Gaussian splats at work: ALOHA 2 in a dining room, a Franka Panda in a living room, two YAM arms on a terrace, a UR5 in the paper's lab and an SO-101 in a kitchen"></a>
+  <br><sub>The UR5 stands in the paper's real lab. The other rooms are cut from a <a href="https://superspl.at/view?id=cdcec084">splat apartment</a> by Stephane Agullo, CC BY 4.0. Robots not to scale.</sub>
 </p>
 
 <h1 align="center">SplatSim, made easy</h1>

@@ -3,7 +3,8 @@ SplatSim: Zero-Shot Sim2Real Transfer of RGB Manipulation Policies Using Gaussia
 
 [Project Page](https://splatsim.github.io) | [Arxiv](https://arxiv.org/abs/2409.10161) | [Try it in your browser](https://qureshinomaan.github.io/papers/splatsim/)
 
-[![Five robots made of Gaussian splats doing pick-and-place tasks on one long table](splatsim_easy/media/lineup.webp)](splatsim_easy/)
+[![Five cube-shaped rooms, each with a robot made of Gaussian splats doing a pick-and-place task](splatsim_easy/media/lineup.webp)](splatsim_easy/)
+<sub>The UR5 stands in the real lab. The other rooms are cut from a [splat apartment](https://superspl.at/view?id=cdcec084) by [Stephane Agullo](https://sa3d.fr), CC BY 4.0.</sub>
 
 **New: [SplatSim, made easy](splatsim_easy/).** Pose a UR5, Franka, bimanual YAM, ALOHA 2 or SO-101 as Gaussian splats, make LeRobot datasets, or turn your own scan into a robot that moves. One command each, no GPU, and simple enough for AI agents. The research code of the paper follows below.
 
