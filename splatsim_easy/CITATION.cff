@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this toolkit or method, please cite the paper."
+title: "SplatSim, made easy: robot simulation and training data with Gaussian splats"
+type: software
+license: MIT
+authors:
+  - { given-names: "Mohammad Nomaan", family-names: Qureshi }
+url: "https://qureshinomaan.github.io/papers/splatsim/"
+preferred-citation:
+  type: conference-paper
+  title: "SplatSim: Zero-Shot Sim2Real Transfer of RGB Manipulation Policies Using Gaussian Splatting"
+  authors:
+    - { given-names: "Mohammad Nomaan", family-names: Qureshi }
+    - { given-names: Sparsh, family-names: Garg }
+    - { given-names: Francisco, family-names: Yandun }
+    - { given-names: David, family-names: Held }
+    - { given-names: George, family-names: Kantor }
+    - { given-names: Abhisesh, family-names: Silwal }
+  collection-title: "2025 IEEE International Conference on Robotics and Automation (ICRA)"
+  year: 2025
+  start: 6502
+  end: 6509
+  doi: "10.1109/ICRA55743.2025.11128339"
+  identifiers:
+    - { type: other, value: "arXiv:2409.10161" }

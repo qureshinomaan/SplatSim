@@ -1,0 +1,185 @@
+{
+ "name": "franka",
+ "title": "Franka Panda with the Franka Hand",
+ "source": "MuJoCo Menagerie franka_emika_panda (Apache-2.0)",
+ "arms": {
+  "arm": {
+   "joints": [
+    "joint1",
+    "joint2",
+    "joint3",
+    "joint4",
+    "joint5",
+    "joint6",
+    "joint7"
+   ],
+   "actuators": [
+    "actuator1",
+    "actuator2",
+    "actuator3",
+    "actuator4",
+    "actuator5",
+    "actuator6",
+    "actuator7"
+   ],
+   "gripper": {
+    "actuator": "actuator8",
+    "open": 255,
+    "closed": 0,
+    "pose": {
+     "finger_joint1": [
+      0.0,
+      0.004,
+      0.008,
+      0.012,
+      0.016,
+      0.02,
+      0.024,
+      0.028,
+      0.032,
+      0.036,
+      0.04
+     ],
+     "finger_joint2": [
+      -0.0,
+      0.004,
+      0.008,
+      0.012,
+      0.016,
+      0.02,
+      0.024,
+      0.028,
+      0.032,
+      0.036,
+      0.04
+     ]
+    }
+   },
+   "tcp": "tcp"
+  }
+ },
+ "home": [
+  0,
+  -0.35,
+  0,
+  -2.35,
+  0,
+  2.0,
+  0.785
+ ],
+ "cameras": {
+  "front": {
+   "body": "world",
+   "pos": [
+    1.12,
+    0.62,
+    0.6
+   ],
+   "quat": [
+    -0.2545989,
+    0.3655479,
+    0.7346656,
+    -0.5116841
+   ],
+   "fx": 634.09,
+   "fy": 634.09,
+   "w": 1280,
+   "h": 720
+  },
+  "top": {
+   "body": "world",
+   "pos": [
+    0.5,
+    0.0,
+    1.15
+   ],
+   "quat": [
+    -0.0122919,
+    -0.7069999,
+    0.7069999,
+    0.0122919
+   ],
+   "fx": 634.09,
+   "fy": 634.09,
+   "w": 1280,
+   "h": 720
+  },
+  "wrist": {
+   "body": "hand",
+   "pos": [
+    0.072,
+    0.0,
+    0.012
+   ],
+   "quat": [
+    0.6940352,
+    -0.1353336,
+    -0.1353336,
+    0.6940352
+   ],
+   "fx": 634.09,
+   "fy": 634.09,
+   "w": 1280,
+   "h": 720
+  }
+ },
+ "camera_note": "Franka has no standard camera set, so these three are ours.",
+ "workspace": {
+  "x": [
+   0.38,
+   0.62
+  ],
+  "y": [
+   -0.24,
+   0.24
+  ]
+ },
+ "object_scale": 0.85,
+ "table": "clean",
+ "links": [
+  {
+   "body": "link0",
+   "splats": 28532
+  },
+  {
+   "body": "link1",
+   "splats": 21153
+  },
+  {
+   "body": "link2",
+   "splats": 19622
+  },
+  {
+   "body": "link3",
+   "splats": 16463
+  },
+  {
+   "body": "link4",
+   "splats": 16880
+  },
+  {
+   "body": "link5",
+   "splats": 20348
+  },
+  {
+   "body": "link6",
+   "splats": 13035
+  },
+  {
+   "body": "link7",
+   "splats": 5836
+  },
+  {
+   "body": "hand",
+   "splats": 10383
+  },
+  {
+   "body": "left_finger",
+   "splats": 846
+  },
+  {
+   "body": "right_finger",
+   "splats": 871
+  }
+ ]
+}
