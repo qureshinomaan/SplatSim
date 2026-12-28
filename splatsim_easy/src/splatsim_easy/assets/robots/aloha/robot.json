@@ -1,0 +1,313 @@
+{
+ "name": "aloha",
+ "title": "ALOHA 2 (two ViperX 300 arms)",
+ "source": "MuJoCo Menagerie aloha (BSD-3-Clause)",
+ "arms": {
+  "left": {
+   "joints": [
+    "left/waist",
+    "left/shoulder",
+    "left/elbow",
+    "left/forearm_roll",
+    "left/wrist_angle",
+    "left/wrist_rotate"
+   ],
+   "actuators": [
+    "left/waist",
+    "left/shoulder",
+    "left/elbow",
+    "left/forearm_roll",
+    "left/wrist_angle",
+    "left/wrist_rotate"
+   ],
+   "gripper": {
+    "actuator": "left/gripper",
+    "open": 0.037,
+    "closed": 0.002,
+    "pose": {
+     "left/left_finger": [
+      0.002,
+      0.0055,
+      0.009,
+      0.0125,
+      0.016,
+      0.0195,
+      0.023,
+      0.0265,
+      0.03,
+      0.0335,
+      0.037
+     ],
+     "left/right_finger": [
+      0.00204,
+      0.00554,
+      0.00904,
+      0.01254,
+      0.01604,
+      0.01954,
+      0.02304,
+      0.02654,
+      0.03004,
+      0.03354,
+      0.03704
+     ]
+    }
+   },
+   "tcp": "left_tcp"
+  },
+  "right": {
+   "joints": [
+    "right/waist",
+    "right/shoulder",
+    "right/elbow",
+    "right/forearm_roll",
+    "right/wrist_angle",
+    "right/wrist_rotate"
+   ],
+   "actuators": [
+    "right/waist",
+    "right/shoulder",
+    "right/elbow",
+    "right/forearm_roll",
+    "right/wrist_angle",
+    "right/wrist_rotate"
+   ],
+   "gripper": {
+    "actuator": "right/gripper",
+    "open": 0.037,
+    "closed": 0.002,
+    "pose": {
+     "right/left_finger": [
+      0.002,
+      0.0055,
+      0.009,
+      0.0125,
+      0.016,
+      0.0195,
+      0.023,
+      0.0265,
+      0.03,
+      0.0335,
+      0.037
+     ],
+     "right/right_finger": [
+      0.00204,
+      0.00554,
+      0.00904,
+      0.01254,
+      0.01604,
+      0.01954,
+      0.02304,
+      0.02654,
+      0.03004,
+      0.03354,
+      0.03704
+     ]
+    }
+   },
+   "tcp": "right_tcp"
+  }
+ },
+ "home": [
+  0,
+  -0.96,
+  1.16,
+  0,
+  0.9,
+  0,
+  0,
+  -0.96,
+  1.16,
+  0,
+  0.9,
+  0
+ ],
+ "cameras": {
+  "top": {
+   "body": "world",
+   "pos": [
+    -0.303794,
+    -0.0,
+    1.02524
+   ],
+   "quat": [
+    -0.1529309,
+    0.690371,
+    -0.690371,
+    0.1529309
+   ],
+   "fx": 634.09,
+   "fy": 634.09,
+   "w": 1280,
+   "h": 720
+  },
+  "low": {
+   "body": "world",
+   "pos": [
+    -0.377167,
+    -0.0,
+    0.031606
+   ],
+   "quat": [
+    0.5232256,
+    -0.4756416,
+    0.4756416,
+    -0.5232256
+   ],
+   "fx": 634.09,
+   "fy": 634.09,
+   "w": 1280,
+   "h": 720
+  },
+  "left_wrist": {
+   "body": "left/gripper_base",
+   "pos": [
+    0.0,
+    -0.082475,
+    -0.009596
+   ],
+   "quat": [
+    0.9762959,
+    -0.21644,
+    0.0,
+    0.0
+   ],
+   "fx": 634.09,
+   "fy": 634.09,
+   "w": 1280,
+   "h": 720
+  },
+  "right_wrist": {
+   "body": "right/gripper_base",
+   "pos": [
+    0.0,
+    -0.082475,
+    -0.009596
+   ],
+   "quat": [
+    0.9762959,
+    -0.21644,
+    0.0,
+    0.0
+   ],
+   "fx": 634.09,
+   "fy": 634.09,
+   "w": 1280,
+   "h": 720
+  },
+  "view": {
+   "body": "world",
+   "pos": [
+    -0.88,
+    0.52,
+    0.8
+   ],
+   "quat": [
+    0.2417249,
+    -0.4323293,
+    0.7582399,
+    -0.4239488
+   ],
+   "fx": 634.09,
+   "fy": 634.09,
+   "w": 1280,
+   "h": 720
+  }
+ },
+ "default_camera": "view",
+ "policy_cameras": [
+  "top",
+  "low",
+  "left_wrist",
+  "right_wrist"
+ ],
+ "camera_note": "top, low and the wrist cameras are at the ALOHA 2 positions from Menagerie (cam_high, cam_low, cam_left_wrist, cam_right_wrist). view is ours, for watching.",
+ "workspace": {
+  "x": [
+   -0.12,
+   0.16
+  ],
+  "y": [
+   -0.18,
+   0.18
+  ]
+ },
+ "object_scale": 0.7,
+ "table": "clean",
+ "turned": 0.42,
+ "links": [
+  {
+   "body": "left/base_link",
+   "splats": 34281
+  },
+  {
+   "body": "left/shoulder_link",
+   "splats": 9982
+  },
+  {
+   "body": "left/upper_arm_link",
+   "splats": 17653
+  },
+  {
+   "body": "left/upper_forearm_link",
+   "splats": 8321
+  },
+  {
+   "body": "left/lower_forearm_link",
+   "splats": 7428
+  },
+  {
+   "body": "left/wrist_link",
+   "splats": 4019
+  },
+  {
+   "body": "left/gripper_base",
+   "splats": 13731
+  },
+  {
+   "body": "left/left_finger_link",
+   "splats": 2387
+  },
+  {
+   "body": "left/right_finger_link",
+   "splats": 2391
+  },
+  {
+   "body": "right/base_link",
+   "splats": 34216
+  },
+  {
+   "body": "right/shoulder_link",
+   "splats": 9937
+  },
+  {
+   "body": "right/upper_arm_link",
+   "splats": 17652
+  },
+  {
+   "body": "right/upper_forearm_link",
+   "splats": 8316
+  },
+  {
+   "body": "right/lower_forearm_link",
+   "splats": 7439
+  },
+  {
+   "body": "right/wrist_link",
+   "splats": 4027
+  },
+  {
+   "body": "right/gripper_base",
+   "splats": 13768
+  },
+  {
+   "body": "right/left_finger_link",
+   "splats": 2412
+  },
+  {
+   "body": "right/right_finger_link",
+   "splats": 2381
+  }
+ ],
+ "max_z": 0.2
+}

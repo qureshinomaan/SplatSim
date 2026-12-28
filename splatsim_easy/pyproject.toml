@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "splatsim-easy"
+version = "0.1.0"
+description = "SplatSim made easy: photo-like robot simulation and training data with Gaussian splats. Works on a CPU."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY.md"]
+authors = [{ name = "Mohammad Nomaan Qureshi" }]
+keywords = ["robotics", "gaussian splatting", "3dgs", "real2sim", "sim2real", "real2sim2real", "digital twin", "synthetic data", "imitation learning", "lerobot", "mujoco"]
+dependencies = ["numpy>=1.26", "scipy>=1.11", "mujoco>=3.3", "numba>=0.60", "pillow>=10", "pyarrow>=15", "av>=12", "trimesh>=4", "pycollada>=0.8"]
+
+[project.urls]
+Homepage = "https://qureshinomaan.github.io/papers/splatsim/"
+Guide = "https://qureshinomaan.github.io/splatsim/llms.txt"
+Source = "https://github.com/qureshinomaan/SplatSim"
+Paper = "https://arxiv.org/abs/2409.10161"
+
+[project.scripts]
+splatsim = "splatsim_easy.__main__:main"
+
+[tool.setuptools]
+packages = ["splatsim_easy"]
+package-dir = { "" = "src" }
+
+[tool.setuptools.package-data]
+splatsim_easy = ["assets/*.spz", "assets/robots/*/*"]

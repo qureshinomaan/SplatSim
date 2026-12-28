@@ -1,0 +1,162 @@
+{
+ "name": "so101",
+ "title": "SO-101 (LeRobot)",
+ "source": "MuJoCo Menagerie robotstudio_so101 (Apache-2.0)",
+ "arms": {
+  "arm": {
+   "joints": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll"
+   ],
+   "actuators": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll"
+   ],
+   "gripper": {
+    "actuator": "gripper",
+    "open": 1.2,
+    "closed": -0.17,
+    "fixed_jaw": -0.0201,
+    "pose": {
+     "gripper": [
+      -0.17,
+      -0.033,
+      0.104,
+      0.241,
+      0.378,
+      0.515,
+      0.652,
+      0.789,
+      0.926,
+      1.063,
+      1.2
+     ]
+    }
+   },
+   "tcp": "tcp"
+  }
+ },
+ "home": [
+  0,
+  -0.9,
+  0.9,
+  0.9,
+  0
+ ],
+ "cameras": {
+  "front": {
+   "body": "world",
+   "pos": [
+    0.62,
+    0.34,
+    0.36
+   ],
+   "quat": [
+    -0.2321382,
+    0.3803884,
+    0.7641609,
+    -0.4663417
+   ],
+   "fx": 634.09,
+   "fy": 634.09,
+   "w": 1280,
+   "h": 720
+  },
+  "top": {
+   "body": "world",
+   "pos": [
+    0.24,
+    0.0,
+    0.62
+   ],
+   "quat": [
+    -0.0114005,
+    -0.7070149,
+    0.7070149,
+    0.0114005
+   ],
+   "fx": 634.09,
+   "fy": 634.09,
+   "w": 1280,
+   "h": 720
+  },
+  "wrist": {
+   "body": "gripper",
+   "pos": [
+    -0.00296,
+    0.05436,
+    -0.0531
+   ],
+   "quat": [
+    0.2857919,
+    0.9582797,
+    0.004547,
+    0.001556
+   ],
+   "fx": 611.16,
+   "fy": 611.16,
+   "w": 1280,
+   "h": 720
+  }
+ },
+ "camera_note": "wrist is Menagerie's SO-101 wrist camera. front and top are ours.",
+ "workspace": {
+  "x": [
+   0.17,
+   0.27
+  ],
+  "y": [
+   -0.13,
+   0.13
+  ]
+ },
+ "object_scale": 0.55,
+ "table": "clean",
+ "links": [
+  {
+   "body": "base",
+   "splats": 47832
+  },
+  {
+   "body": "shoulder",
+   "splats": 15420
+  },
+  {
+   "body": "upper_arm",
+   "splats": 17491
+  },
+  {
+   "body": "lower_arm",
+   "splats": 17445
+  },
+  {
+   "body": "wrist",
+   "splats": 9770
+  },
+  {
+   "body": "gripper",
+   "splats": 10075
+  },
+  {
+   "body": "camera_mount",
+   "splats": 5643
+  },
+  {
+   "body": "moving_jaw_so101_v1",
+   "splats": 4639
+  }
+ ],
+ "tilts": [
+  0,
+  20,
+  40,
+  55
+ ],
+ "max_z": 0.1
+}
